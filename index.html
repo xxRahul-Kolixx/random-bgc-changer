@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RandomBGCChanger</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container{
+            width: 400px;
+            height: 100px;
+            border: 1px solid black;
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-evenly;
+            box-shadow: 8px 8px 16px black;
+        }
+
+        button {
+            padding: 4px 16px;
+            border-radius: 8px;
+            font-size: large;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <button class="start">Start</button>
+        <button class="stop">Stop</button>
+    </div>
+    <script>
+        const body = document.querySelector('body')
+        const container = document.querySelector('.container')
+        const start = document.querySelector('.start')
+        const stop = document.querySelector('.stop')
+        let changeMe
+
+        function randomColor(){
+            str ="#"
+            for(let i=0;i<6;i++){
+                str += (Math.floor(Math.random()*16)).toString(16)
+            }
+            return str
+        }
+
+        start.addEventListener('click',()=>{
+           if(!changeMe){
+            changeMe = setInterval(()=>{
+            body.style.backgroundColor = randomColor()
+            },1000)
+           }
+        })
+
+        stop.addEventListener('click',()=>{
+             clearInterval(changeMe)
+             changeMe=null
+        })
+
+
+        
+    </script>
+</body>
+</html>
